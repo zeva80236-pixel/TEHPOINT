@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECHPOINT — Главная</title>
+
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #151515;
+    color: #f2f2f2;
+}
+header, footer {
+    background: #202020;
+    padding: 22px 20px;
+    text-align: center;
+    border-bottom: 2px solid #e87519;
+}
+.logo {
+    color: #ff8a24;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+nav { margin-top: 18px; }
+nav a {
+    color: #f2f2f2;
+    text-decoration: none;
+    padding: 9px 11px;
+    margin: 3px;
+    display: inline-block;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+nav a:hover, nav a:focus, nav a.active {
+    background: #e87519;
+    color: #151515;
+}
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+    min-height: 500px;
+}
+h1 {
+    color: #ff8a24;
+    margin-top: 35px;
+    border-bottom: 2px solid #a94f12;
+    padding-bottom: 9px;
+}
+h2, h3 { color: #ff9b45; }
+p, li { line-height: 1.7; color: #d6d6d6; }
+.card {
+    background: #242424;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: 1px solid #414141;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: #202020;
+}
+th, td {
+    border: 1px solid #454545;
+    padding: 12px;
+    text-align: left;
+    color: #dedede;
+}
+th { background: #a94f12; color: white; }
+tr:hover { background: #332719; }
+.highlight {
+    background: #332719;
+    padding: 15px;
+    border-left: 4px solid #ff8a24;
+    border-radius: 8px;
+    margin: 15px 0;
+    color: #f2d7b9;
+}
+.flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0;
+}
+.flow-box {
+    width: 85%;
+    max-width: 450px;
+    padding: 15px;
+    text-align: center;
+    background: #303030;
+    border: 1px solid #ff8a24;
+    border-radius: 9px;
+    color: white;
+}
+.flow-box.start { background: #a94f12; font-weight: bold; }
+.flow-box.decision { border: 2px solid #ff8a24; }
+.flow-box.success { background: #332719; }
+.flow-box.danger { background: #39251d; border-color: #e77b38; }
+.arrow { color: #ff8a24; font-size: 25px; font-weight: bold; }
+section { scroll-margin-top: 15px; }
+footer { margin-top: 40px; border-top: 2px solid #a94f12; border-bottom: none; }
+
+/* ПОРТФОЛИО */
+.profile {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #a94f12;
+    border: 3px solid #ff8a24;
+    color: #fff;
+    font-size: 48px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.profile-text { flex: 1; min-width: 240px; }
+.profile-text h2 { margin: 0 0 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.tag {
+    background: #332719;
+    color: #ffb877;
+    border: 1px solid #a94f12;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+.project {
+    background: #242424;
+    border: 1px solid #414141;
+    border-top: 4px solid #ff8a24;
+    border-radius: 10px;
+    padding: 18px;
+    transition: 0.2s;
+}
+.project:hover { transform: translateY(-4px); border-color: #ff8a24; }
+.project h3 { margin-top: 0; }
+.project .tags { margin-top: 10px; }
+
+#toTop {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #e87519;
+    color: #151515;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+}
+#toTop.show { display: block; }
+
+/* ВКЛАДКИ */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; }
+.tab-btn {
+    background: #242424;
+    color: #f2f2f2;
+    border: 1px solid #a94f12;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.tab-btn:hover { background: #332719; }
+.tab-btn.active { background: #e87519; color: #151515; font-weight: bold; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.embed {
+    width: 100%;
+    height: 450px;
+    border: 1px solid #414141;
+    border-radius: 8px;
+    background: #202020;
+}
+.btn {
+    display: inline-block;
+    background: #e87519;
+    color: #151515;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 8px;
+}
+.btn-alt { background: transparent; color: #ff9b45; border: 2px solid #e87519; cursor: pointer; font-size: 14px; margin-left: 8px; }
+.btn-alt:hover { background: #332719; }
+.preview-note { color: #ffb877; font-size: 14px; }
+.btn:hover { background: #ff8a24; }
+
+@media(max-width: 700px) {
+    .container { width: 92%; }
+    nav a { padding: 7px; font-size: 13px; }
+    table { font-size: 12px; display: block; overflow-x: auto; }
+    th, td { padding: 7px; }
+    .embed { height: 320px; }
+    .profile { justify-content: center; text-align: center; }
+    .tags { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">TECHPOINT</div>
+    <p>Территория безопасных технологий</p>
+
+    <nav>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#home">Главная</a>
+        <a href="#pc">Устройство ПК</a>
+        <a href="#diagnostics">Диагностика</a>
+        <a href="#devices">Периферия</a>
+        <a href="#safety">Безопасность</a>
+        <a href="#instructions">Инструкции</a>
+        <a href="#emergency">Аварии</a>
+        <a href="#care">Профилактика</a>
+    </nav>
+</header>
+
+<div class="container">
+
+<!-- ПОРТФОЛИО -->
+
+<section id="portfolio">
+
+    <h1>Портфолио</h1>
+
+    <div class="card">
+        <div class="profile">
+            <div class="avatar">А</div>
+
+            <div class="profile-text">
+                <h2>Асель</h2>
+                <p>
+                    Мне 17 лет, я учусь на втором курсе по специальности
+                    «Веб-дизайнер». Создаю сайты: продумываю структуру,
+                    оформление и интерактивность страниц. TECHPOINT —
+                    один из моих учебных проектов.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Адаптивная вёрстка</span>
+                    <span class="tag">Работа с API</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Что я умею</h2>
+
+        <table>
+            <tr>
+                <th>Навык</th>
+                <th>Где применяю</th>
+            </tr>
+            <tr>
+                <td>HTML и CSS</td>
+                <td>Структура страниц, таблицы, карточки, блок-схемы, тёмное оформление сайта.</td>
+            </tr>
+            <tr>
+                <td>Адаптивность</td>
+                <td>Сайт корректно отображается на телефоне и компьютере.</td>
+            </tr>
+            <tr>
+                <td>JavaScript</td>
+                <td>Работа с DOM, событиями, массивами, объектами и классами.</td>
+            </tr>
+            <tr>
+                <td>Данные и API</td>
+                <td>JSON, localStorage, запросы fetch() и XMLHttpRequest.</td>
+            </tr>
+        </table>
+    </div>
+
+    <h2>Мои работы</h2>
+
+    <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="sites" type="button">Сайты</button>
+        <button class="tab-btn" role="tab" data-tab="figma" type="button">Figma</button>
+        <button class="tab-btn" role="tab" data-tab="blender" type="button">Blender</button>
+    </div>
+
+    <!-- Вкладка: Сайты -->
+    <div class="tab-panel active" id="tab-sites">
+    <h3>Мои проекты</h3>
+
+    <div class="projects">
+
+        <div class="project">
+            <h3>TECHPOINT</h3>
+            <p>
+                Учебный сайт о правильной эксплуатации компьютерной
+                техники: устройство ПК, диагностика, безопасность
+                и профилактика.
+            </p>
+            <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <h3>Электронный журнал успеваемости</h3>
+            <p>
+                Приложение для работы со студентами и оценками:
+                добавление, поиск, фильтрация, сортировка и удаление
+                записей без перезагрузки страницы.
+            </p>
+            <div class="tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">DOM</span>
+                <span class="tag">Классы</span>
+            </div>
+        </div>
+
+        <div class="project">
+            <h3>Журнал с серверными данными</h3>
+            <p>
+                Версия журнала, которая загружает, добавляет,
+                изменяет и удаляет данные через запросы к API,
+                показывает HTTP-статусы и позволяет отменить загрузку.
+            </p>
+            <div class="tags">
+                <span class="tag">fetch()</span>
+                <span class="tag">JSON</span>
+                <span class="tag">API</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+        Все проекты выполнены в рамках обучения. Я продолжаю учиться
+        и развивать свои навыки в веб-дизайне и разработке.
+    </div>
+    </div>
+
+    <!-- Вкладка: Figma -->
+    <div class="tab-panel" id="tab-figma">
+        <div class="card">
+            <h3>Дизайн в Figma</h3>
+            <table>
+                <tr><th>Характеристика</th><th>Описание</th></tr>
+                <tr><td>Инструмент</td><td>Figma</td></tr>
+                <tr><td>Что это</td><td>Макеты и интерактивные прототипы интерфейсов.</td></tr>
+                <tr><td>Количество работ</td><td>3</td></tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Figma — работа 1 (прототип)</h3>
+            <p>
+                <a class="btn" href="https://www.figma.com/proto/IWbgjxpEu7vbaOz9VvmCv8/Untitled?node-id=17-42&t=roOEtYuxhHMD9oOe-1" target="_blank" rel="noopener">Открыть в Figma</a>
+                <button class="btn btn-alt preview-btn" type="button" data-src="https://embed.figma.com/proto/IWbgjxpEu7vbaOz9VvmCv8?node-id=17-42&embed-host=share" data-title="Figma — работа 1 (прототип)">Показать превью здесь</button>
+            </p>
+            <div class="preview-box"></div>
+        </div>
+
+        <div class="card">
+            <h3>Figma — работа 2 (макет)</h3>
+            <p>
+                <a class="btn" href="https://www.figma.com/design/7xCDEjJ4ZgGYaBqwTODSx1/Untitled?node-id=0-1&t=6kmzydC5eEvxqQ5u-1" target="_blank" rel="noopener">Открыть в Figma</a>
+                <button class="btn btn-alt preview-btn" type="button" data-src="https://embed.figma.com/design/7xCDEjJ4ZgGYaBqwTODSx1?node-id=0-1&embed-host=share" data-title="Figma — работа 2 (макет)">Показать превью здесь</button>
+            </p>
+            <div class="preview-box"></div>
+        </div>
+
+        <div class="card">
+            <h3>Figma — работа 3 (макет)</h3>
+            <p>
+                <a class="btn" href="https://www.figma.com/design/WrkUma9QZUbObN2xv9S9Eq/Untitled?node-id=1-3&t=uX7GO8E70omDgTl1-1" target="_blank" rel="noopener">Открыть в Figma</a>
+                <button class="btn btn-alt preview-btn" type="button" data-src="https://embed.figma.com/design/WrkUma9QZUbObN2xv9S9Eq?node-id=1-3&embed-host=share" data-title="Figma — работа 3 (макет)">Показать превью здесь</button>
+            </p>
+            <div class="preview-box"></div>
+        </div>
+    </div>
+
+    <!-- Вкладка: Blender -->
+    <div class="tab-panel" id="tab-blender">
+        <div class="card">
+            <h3>3D-работа в Blender</h3>
+            <table>
+                <tr><th>Характеристика</th><th>Описание</th></tr>
+                <tr><td>Инструмент</td><td>Blender</td></tr>
+                <tr><td>Что это</td><td>Трёхмерная модель / сцена.</td></tr>
+                <tr><td>Формат файла</td><td>.blend (открывается в программе Blender)</td></tr>
+            </table>
+            <p>
+                Файл проекта можно скачать и открыть в Blender.
+                Браузер не умеет показывать .blend напрямую.
+            </p>
+            <p><a class="btn" href="models/model.blend" download="model.blend">Скачать .blend</a></p>
+        </div>
+    </div>
+
+</section>
+
+<!-- ГЛАВНАЯ -->
+
+<section id="home">
+
+    <h1>Добро пожаловать на TECHPOINT!</h1>
+
+    <div class="card">
+        <h2>О проекте</h2>
+
+        <p>
+            TECHPOINT — это учебный сайт, посвящённый правильной
+            эксплуатации компьютерной техники. Здесь можно узнать
+            об устройстве компьютера, диагностике неисправностей,
+            периферийных устройствах и правилах безопасности.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Цель сайта</h2>
+
+        <p>
+            Главная цель проекта — помочь пользователям научиться
+            правильно работать с компьютером, избегать поломок
+            и соблюдать правила техники безопасности.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Разделы сайта</h2>
+
+        <ul>
+            <li>Устройство персонального компьютера.</li>
+            <li>Диагностика неисправностей.</li>
+            <li>Работа с периферийными устройствами.</li>
+            <li>Правила безопасности.</li>
+            <li>Инструкции и профилактика.</li>
+            <li>Портфолио автора.</li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- УСТРОЙСТВО ПК -->
+
+<section id="pc">
+
+    <h1>Устройство персонального компьютера</h1>
+
+    <div class="card">
+        <h2>Основные компоненты компьютера</h2>
+
+        <p>
+            Персональный компьютер состоит из внутренних и внешних
+            устройств. Каждый компонент выполняет определённую функцию
+            и обеспечивает работу всей системы.
+        </p>
+
+        <table>
+            <tr>
+                <th>Компонент</th>
+                <th>Назначение</th>
+            </tr>
+            <tr>
+                <td>Процессор</td>
+                <td>Выполняет вычисления и обрабатывает команды.</td>
+            </tr>
+            <tr>
+                <td>Материнская плата</td>
+                <td>Соединяет все основные компоненты компьютера.</td>
+            </tr>
+            <tr>
+                <td>Оперативная память</td>
+                <td>Временно хранит данные работающих программ.</td>
+            </tr>
+            <tr>
+                <td>Видеокарта</td>
+                <td>Обрабатывает графику и выводит изображение.</td>
+            </tr>
+            <tr>
+                <td>SSD или HDD</td>
+                <td>Хранит файлы и программы.</td>
+            </tr>
+            <tr>
+                <td>Блок питания</td>
+                <td>Обеспечивает компьютер электрической энергией.</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Внутренние и внешние устройства</h2>
+
+        <h3>Внутренние устройства</h3>
+        <ul>
+            <li>Процессор.</li>
+            <li>Материнская плата.</li>
+            <li>Оперативная память.</li>
+            <li>Видеокарта.</li>
+            <li>Накопитель SSD или HDD.</li>
+            <li>Блок питания.</li>
+        </ul>
+
+        <h3>Внешние устройства</h3>
+        <ul>
+            <li>Монитор.</li>
+            <li>Клавиатура.</li>
+            <li>Мышь.</li>
+            <li>Принтер.</li>
+            <li>Сканер.</li>
+            <li>Колонки и наушники.</li>
+            <li>Веб-камера.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Материнская плата и её основные компоненты</h2>
+
+        <p>
+            Материнская плата состоит из нескольких основных компонентов,
+            расположенных на одной плате. Она соединяет процессор,
+            оперативную память, накопители и периферийные устройства,
+            обеспечивая их совместную работу.
+        </p>
+
+        <ol>
+            <li>В центре верхней части находится сокет процессора (CPU),
+            в который устанавливается центральный процессор.</li>
+
+            <li>Рядом с процессором расположены слоты оперативной
+            памяти (RAM), предназначенные для установки модулей памяти.</li>
+
+            <li>В верхней части платы находятся разъёмы питания
+            процессора, обеспечивающие его электроэнергией.</li>
+
+            <li>В центральной и нижней части расположены слоты
+            PCI Express для подключения видеокарты и других плат расширения.</li>
+
+            <li>В нижней части платы находятся разъёмы SATA и M.2
+            для подключения накопителей.</li>
+
+            <li>Чипсет обеспечивает взаимодействие различных
+            компонентов компьютера.</li>
+
+            <li>В правой части платы находится основной разъём
+            питания ATX.</li>
+
+            <li>На задней панели расположены USB, HDMI, DisplayPort,
+            LAN и аудиоразъёмы.</li>
+
+            <li>На плате также находится микросхема BIOS/UEFI,
+            необходимая для запуска и настройки компьютера.</li>
+        </ol>
+
+        <h3>Таблица компонентов материнской платы</h3>
+
+        <table>
+            <tr>
+                <th>Компонент</th>
+                <th>Назначение</th>
+            </tr>
+            <tr>
+                <td>Разъём CPU</td>
+                <td>Для установки процессора.</td>
+            </tr>
+            <tr>
+                <td>Слоты RAM</td>
+                <td>Для установки модулей оперативной памяти.</td>
+            </tr>
+            <tr>
+                <td>PCI Express</td>
+                <td>Для подключения видеокарт и плат расширения.</td>
+            </tr>
+            <tr>
+                <td>M.2</td>
+                <td>Для подключения совместимых SSD.</td>
+            </tr>
+            <tr>
+                <td>SATA</td>
+                <td>Для подключения HDD и SATA SSD.</td>
+            </tr>
+            <tr>
+                <td>ATX 24-pin</td>
+                <td>Основное питание материнской платы.</td>
+            </tr>
+            <tr>
+                <td>Разъём питания CPU</td>
+                <td>Питание процессора.</td>
+            </tr>
+            <tr>
+                <td>USB</td>
+                <td>Подключение периферийных устройств.</td>
+            </tr>
+            <tr>
+                <td>HDMI / DisplayPort</td>
+                <td>Передача изображения и звука на монитор.</td>
+            </tr>
+            <tr>
+                <td>LAN</td>
+                <td>Подключение к локальной сети.</td>
+            </tr>
+            <tr>
+                <td>Audio</td>
+                <td>Подключение наушников, колонок и микрофона.</td>
+            </tr>
+            <tr>
+                <td>BIOS/UEFI</td>
+                <td>Инициализация оборудования и запуск операционной системы.</td>
+            </tr>
+        </table>
+
+        <div class="highlight">
+            <b>Вывод:</b> материнская плата соединяет процессор,
+            оперативную память, накопители и периферийные устройства.
+            Точное расположение компонентов зависит от модели платы.
+        </div>
+    </div>
+
+</section>
+
+<!-- ДИАГНОСТИКА -->
+
+<section id="diagnostics">
+
+    <h1>Диагностика компьютерной техники</h1>
+
+    <div class="card">
+        <h2>Понятие диагностики</h2>
+
+        <p>
+            Диагностика — это процесс проверки оборудования
+            и программного обеспечения для обнаружения причин
+            неисправностей и определения способов их устранения.
+        </p>
+
+        <h3>Проверка накопителей</h3>
+
+        <ul>
+            <li>Проверить подключение накопителя.</li>
+            <li>Оценить состояние диска специальными программами.</li>
+            <li>Проверить наличие ошибок файловой системы.</li>
+            <li>Убедиться, что на диске достаточно свободного места.</li>
+            <li>Сохранить важные данные при подозрении на неисправность.</li>
+        </ul>
+
+        <h3>Проверка USB-устройств</h3>
+
+        <ol>
+            <li>Проверить правильность подключения.</li>
+            <li>Попробовать другой USB-порт.</li>
+            <li>Проверить устройство на другом компьютере.</li>
+            <li>Посмотреть состояние устройства в диспетчере устройств.</li>
+            <li>При необходимости обновить драйвер.</li>
+        </ol>
+
+        <h3>Очистка временных файлов</h3>
+
+        <p>
+            Временные файлы могут занимать место на диске.
+            Для освобождения памяти можно использовать встроенные
+            средства очистки операционной системы.
+        </p>
+
+        <div class="highlight">
+            Перед удалением файлов необходимо убедиться,
+            что они не содержат нужных пользователю данных.
+            Нельзя удалять неизвестные системные файлы.
+        </div>
+    </div>
+
+</section>
+
+<!-- ПЕРИФЕРИЯ -->
+
+<section id="devices">
+
+    <h1>Периферийные устройства</h1>
+
+    <div class="card">
+        <h2>Типичные неисправности периферии</h2>
+
+        <table>
+            <tr>
+                <th>Устройство</th>
+                <th>Проблема</th>
+                <th>Возможное решение</th>
+            </tr>
+            <tr>
+                <td>Клавиатура</td>
+                <td>Не реагирует на нажатия.</td>
+                <td>Проверить подключение и драйвер.</td>
+            </tr>
+            <tr>
+                <td>Мышь</td>
+                <td>Не двигается курсор.</td>
+                <td>Проверить кабель, батарейки или USB-порт.</td>
+            </tr>
+            <tr>
+                <td>Принтер</td>
+                <td>Не печатает.</td>
+                <td>Проверить бумагу, очередь печати и подключение.</td>
+            </tr>
+            <tr>
+                <td>Монитор</td>
+                <td>Нет изображения.</td>
+                <td>Проверить кабель и источник сигнала.</td>
+            </tr>
+            <tr>
+                <td>USB-накопитель</td>
+                <td>Не определяется.</td>
+                <td>Проверить другой порт и драйвер.</td>
+            </tr>
+            <tr>
+                <td>Веб-камера</td>
+                <td>Не передаёт изображение.</td>
+                <td>Проверить разрешения и подключение.</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Блок-схема проверки USB-устройства</h2>
+
+        <p>
+            Блок-схема показывает последовательность действий
+            при проверке USB-устройства, которое не работает
+            или не определяется компьютером.
+        </p>
+
+        <div class="flowchart">
+
+            <div class="flow-box start">НАЧАЛО</div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Проверить подключение устройства
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box decision">
+                Устройство подключено правильно?
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Если нет — переподключить устройство
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Проверить работу устройства
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box decision">
+                Устройство работает?
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box success">
+                Да — проверка завершена
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Если нет — подключить к другому USB-порту
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Проверить на другом компьютере
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box decision">
+                Проблема сохраняется?
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box">
+                Нет — проверить драйверы
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box danger">
+                Да — проверить устройство или заменить его
+            </div>
+            <div class="arrow">↓</div>
+
+            <div class="flow-box start">КОНЕЦ</div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Типовые неисправности веб-камер и способы их устранения</h2>
+
+        <p>
+            Веб-камера используется для видеосвязи, онлайн-занятий
+            и записи видео. Во время эксплуатации могут возникать
+            различные неисправности.
+        </p>
+
+        <table>
+            <tr>
+                <th>№</th>
+                <th>Неисправность</th>
+                <th>Возможная причина</th>
+                <th>Способ устранения</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Камера не определяется</td>
+                <td>Неисправен USB-порт или кабель.</td>
+                <td>Переподключить камеру.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Чёрный экран</td>
+                <td>Камера занята другой программой.</td>
+                <td>Закрыть другие приложения, использующие камеру.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Нет изображения</td>
+                <td>Камера отключена в настройках.</td>
+                <td>Проверить настройки устройства.</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Нет доступа к камере</td>
+                <td>Запрещены разрешения.</td>
+                <td>Разрешить доступ к камере.</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Размытое изображение</td>
+                <td>Загрязнена линза.</td>
+                <td>Осторожно очистить линзу.</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Изображение зависает</td>
+                <td>Недостаточно ресурсов компьютера или проблемы с подключением.</td>
+                <td>Закрыть лишние программы и проверить USB-порт.</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Плохое качество изображения</td>
+                <td>Недостаточное освещение.</td>
+                <td>Улучшить освещение.</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Камера не работает в приложении</td>
+                <td>Выбрана другая камера.</td>
+                <td>Выбрать нужное устройство в настройках приложения.</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>Ошибка драйвера</td>
+                <td>Драйвер отсутствует или работает неправильно.</td>
+                <td>Обновить или переустановить драйвер.</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>Камера не подключается по USB</td>
+                <td>Неисправен кабель или порт.</td>
+                <td>Проверить кабель и использовать другой порт.</td>
+            </tr>
+        </table>
+
+        <div class="highlight">
+            <b>Вывод:</b> для устранения неисправностей веб-камеры
+            нужно проверить подключение, разрешения, драйверы
+            и настройки приложения.
+        </div>
+    </div>
+
+</section>
+
+<!-- БЕЗОПАСНОСТЬ -->
+
+<section id="safety">
+
+    <h1>Техника безопасности</h1>
+
+    <div class="card">
+        <h2>Организация рабочего места</h2>
+
+        <ul>
+            <li>Монитор должен находиться на удобном расстоянии от глаз.</li>
+            <li>Экран следует расположить так, чтобы уменьшить блики.</li>
+            <li>Спина должна иметь опору.</li>
+            <li>Рабочее место должно быть хорошо освещено.</li>
+            <li>Провода не должны мешать передвижению.</li>
+            <li>На столе не должно быть лишних предметов.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Основные требования электробезопасности</h2>
+
+        <table>
+            <tr>
+                <th>Правило</th>
+                <th>Почему важно</th>
+            </tr>
+            <tr>
+                <td>Не трогать провода мокрыми руками.</td>
+                <td>Снижение риска поражения электрическим током.</td>
+            </tr>
+            <tr>
+                <td>Не использовать повреждённые кабели.</td>
+                <td>Предотвращение короткого замыкания.</td>
+            </tr>
+            <tr>
+                <td>Не перегружать розетки.</td>
+                <td>Снижение риска перегрева.</td>
+            </tr>
+            <tr>
+                <td>Не разбирать включённое оборудование.</td>
+                <td>Предотвращение электрических травм.</td>
+            </tr>
+            <tr>
+                <td>Отключать питание перед обслуживанием.</td>
+                <td>Повышение безопасности работы.</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Правила использования периферийных устройств</h2>
+
+        <h3>Клавиатура и мышь</h3>
+        <ul>
+            <li>Расположить устройства на удобной высоте.</li>
+            <li>Не нажимать клавиши с чрезмерной силой.</li>
+            <li>Не допускать попадания жидкости.</li>
+            <li>Регулярно очищать устройства.</li>
+            <li>Делать перерывы во время длительной работы.</li>
+        </ul>
+
+        <h3>Наушники и гарнитура</h3>
+        <ul>
+            <li>Не устанавливать слишком высокую громкость.</li>
+            <li>Делать перерывы при длительном использовании.</li>
+            <li>Следить за исправностью кабеля.</li>
+        </ul>
+
+        <h3>Внешние накопители</h3>
+        <ul>
+            <li>Проверять USB-накопители антивирусом.</li>
+            <li>Не открывать подозрительные файлы.</li>
+            <li>Использовать безопасное извлечение устройства.</li>
+            <li>Хранить резервные копии важных документов.</li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- ИНСТРУКЦИИ -->
+
+<section id="instructions">
+
+    <h1>Практические инструкции</h1>
+
+    <div class="card">
+        <h2>Замена картриджа принтера</h2>
+
+        <ol>
+            <li>Ознакомиться с инструкцией производителя.</li>
+            <li>Подготовить совместимый картридж.</li>
+            <li>Выключить принтер, если это предусмотрено инструкцией.</li>
+            <li>Открыть крышку отсека картриджа.</li>
+            <li>Аккуратно извлечь старый картридж.</li>
+            <li>Установить новый картридж согласно инструкции.</li>
+            <li>Закрыть крышку и выполнить пробную печать.</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>Проверка сетевого кабеля</h2>
+
+        <ol>
+            <li>Осмотреть кабель на наличие повреждений.</li>
+            <li>Проверить надёжность подключения.</li>
+            <li>Проверить индикаторы сетевого порта.</li>
+            <li>При повреждении кабеля обратиться к специалисту.</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h2>Подключение нового устройства</h2>
+
+        <ol>
+            <li>Проверить совместимость с компьютером.</li>
+            <li>Подключить устройство согласно инструкции.</li>
+            <li>Установить необходимые драйверы.</li>
+            <li>Проверить обнаружение устройства системой.</li>
+            <li>Выполнить тестирование.</li>
+        </ol>
+    </div>
+
+</section>
+
+<!-- АВАРИИ -->
+
+<section id="emergency">
+
+    <h1>Действия при аварийных ситуациях</h1>
+
+    <div class="card">
+        <h2>Компьютер не включается</h2>
+
+        <ul>
+            <li>Проверить подключение кабеля питания.</li>
+            <li>Убедиться, что розетка работает.</li>
+            <li>Проверить состояние внешних кабелей.</li>
+            <li>Если проблема сохраняется, обратиться к специалисту.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Появился запах гари или дым</h2>
+
+        <ul>
+            <li>Не прикасаться к повреждённому оборудованию.</li>
+            <li>Отключить питание только если это безопасно.</li>
+            <li>Сообщить преподавателю или ответственному специалисту.</li>
+            <li>При возгорании действовать по правилам пожарной безопасности.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Повреждён кабель</h2>
+
+        <ul>
+            <li>Прекратить использование устройства.</li>
+            <li>Не ремонтировать кабель под напряжением.</li>
+            <li>Заменить кабель на исправный подходящего типа.</li>
+            <li>При необходимости обратиться к специалисту.</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        Главное правило: безопасность человека важнее сохранности
+        компьютерного оборудования.
+    </div>
+
+</section>
+
+<!-- ПРОФИЛАКТИКА -->
+
+<section id="care">
+
+    <h1>Профилактика компьютерной техники</h1>
+
+    <div class="card">
+        <h2>Основные профилактические мероприятия</h2>
+
+        <ul>
+            <li>Регулярно очищать корпус и рабочее место от пыли.</li>
+            <li>Следить за температурой компонентов.</li>
+            <li>Обновлять операционную систему.</li>
+            <li>Использовать антивирусную защиту.</li>
+            <li>Проверять состояние накопителей.</li>
+            <li>Создавать резервные копии важных данных.</li>
+            <li>Проверять исправность кабелей и периферии.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>График обслуживания компьютера</h2>
+
+        <table>
+            <tr>
+                <th>Периодичность</th>
+                <th>Действие</th>
+            </tr>
+            <tr>
+                <td>Каждый день</td>
+                <td>Проверка рабочего места и оборудования.</td>
+            </tr>
+            <tr>
+                <td>Каждую неделю</td>
+                <td>Проверка обновлений и резервных копий.</td>
+            </tr>
+            <tr>
+                <td>Каждый месяц</td>
+                <td>Проверка состояния накопителей и кабелей.</td>
+            </tr>
+            <tr>
+                <td>По необходимости</td>
+                <td>Профессиональная очистка и обслуживание.</td>
+            </tr>
+        </table>
+    </div>
+
+</section>
+
+
+
+</div>
+
+<button id="toTop" type="button" title="Наверх" aria-label="Наверх">↑</button>
+
+<footer>
+    <p>TECHPOINT © 2026 | Учебный проект Асель</p>
+    <p>Безопасность начинается с правильных действий.</p>
+</footer>
+
+<script>
+// Кнопка «Наверх»
+const toTop = document.getElementById("toTop");
+
+window.addEventListener("scroll", function() {
+    toTop.classList.toggle("show", window.scrollY > 400);
+});
+
+toTop.addEventListener("click", function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Подсветка текущего раздела в меню
+const links = document.querySelectorAll("nav a");
+const sections = document.querySelectorAll("section[id]");
+
+const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            links.forEach(function(link) {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id
+                );
+            });
+        }
+    });
+}, { rootMargin: "-30% 0px -60% 0px" });
+
+sections.forEach(function(section) {
+    observer.observe(section);
+});
+
+// Переключение вкладок в портфолио (Сайты / Figma / Blender)
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+tabButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        tabButtons.forEach(function(b) { b.classList.remove("active"); });
+        tabPanels.forEach(function(p) { p.classList.remove("active"); });
+
+        button.classList.add("active");
+        document.getElementById("tab-" + button.dataset.tab).classList.add("active");
+    });
+});
+
+// Предпросмотр Figma загружается только по кнопке
+document.querySelectorAll(".preview-btn").forEach(function(button) {
+    button.addEventListener("click", function() {
+        const box = button.closest(".card").querySelector(".preview-box");
+
+        if (box.firstChild) {
+            box.replaceChildren();
+            button.textContent = "Показать превью здесь";
+            return;
+        }
+
+        const frame = document.createElement("iframe");
+        frame.className = "embed";
+        frame.src = button.dataset.src;
+        frame.title = button.dataset.title;
+        frame.allowFullscreen = true;
+
+        const note = document.createElement("p");
+        note.className = "preview-note";
+        note.textContent = "Если здесь пусто или просит войти — файл закрыт. Нажми «Открыть в Figma» или включи доступ по ссылке (Share → Anyone with the link).";
+
+        box.append(frame, note);
+        button.textContent = "Скрыть превью";
+    });
+});
+</script>
+
+</body>
+</html>
